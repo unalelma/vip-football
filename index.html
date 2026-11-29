@@ -191,6 +191,60 @@ button{font:inherit;color:inherit;cursor:pointer}
 .champ{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1vh;font-weight:900;font-size:clamp(13px,2.4vh,18px);text-align:center}
 .champ .tro{font-size:clamp(40px,10vh,90px)}
 @media (max-aspect-ratio:5/4){.bracket{grid-template-columns:1fr 1fr}}
+/* ---------- VIP Pack ve Kadrom ---------- */
+.corner{position:absolute;top:2vh;right:2vw;display:flex;gap:1vw;align-items:center;z-index:2}
+.coin{display:inline-block;width:.9em;height:.9em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b0,#ffd23f 45%,#b07800);border:2px solid #8a5a00;vertical-align:-.1em;box-shadow:0 1px 2px #0008}
+.wallet{display:flex;gap:10px;background:#000a;border:2px solid #fff4;border-radius:14px;padding:.6vh 1vw;font-weight:900;font-size:clamp(13px,2.6vh,20px)}
+.wallet.big{font-size:clamp(16px,3.4vh,28px)}
+.cbtn{border:3px solid #fff;border-radius:14px;padding:.8vh 1.2vw;font-weight:900;font-size:clamp(13px,2.6vh,20px);box-shadow:0 4px 0 #0007}
+.cbtn:active{transform:translateY(3px);box-shadow:0 1px 0 #0007}
+.shopB{background:linear-gradient(#ffd23f,#c98a00);color:#3b2200}
+.squadB{background:linear-gradient(#a855f7,#6d28d9)}
+#menu .menuWrap{margin-top:5vh}
+.shopWrap,.squadWrap{width:100%;max-width:1100px;height:100%;display:flex;flex-direction:column;align-items:center;gap:1.6vh}
+.shopWrap h2,.squadWrap h2{font-size:clamp(24px,6vh,48px);font-weight:900;text-shadow:0 4px 0 #000a}
+.squadWrap h2 small{font-size:.5em;color:var(--gold)}
+.packs{display:flex;gap:4vw;flex-wrap:wrap;justify-content:center}
+.pack{width:min(300px,40vw);border:4px solid #fff;border-radius:22px;padding:2vh 1.5vw;display:flex;flex-direction:column;align-items:center;gap:1vh;text-align:center;font-weight:900;font-size:clamp(16px,3.4vh,26px);box-shadow:0 8px 0 #0008}
+.pack small{font-weight:700;font-size:.55em;opacity:.95}
+.pack .pk{font-size:2.4em;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
+.vipP{background:linear-gradient(160deg,#e11d2e,#7f0d17)}
+.gemP{background:linear-gradient(160deg,#2fa8ff,#1e3a8a)}
+.pack button{border:3px solid #fff;border-radius:14px;background:var(--gold);color:#222;font-weight:900;padding:1vh 1.5vw;font-size:.8em}
+.pack button[disabled]{opacity:.45;filter:grayscale(1)}
+.shopHint{font-size:clamp(12px,2.2vh,17px);opacity:.9;text-align:center;font-weight:700}
+.packCards{display:flex;gap:3vw;justify-content:center;align-items:center;min-height:32vh}
+.packCards .pcard{width:19vh;height:27vh;font-size:clamp(11px,2.2vh,18px)}
+#packBonus{font-size:clamp(16px,3.4vh,28px);font-weight:900;min-height:1.4em;text-align:center}
+/* oyuncu kartı */
+.pcard{--tc:#7a5230;position:relative;width:12vh;height:17vh;min-width:78px;min-height:110px;border-radius:12px;border:3px solid #fff;
+  background:linear-gradient(160deg,#ffffff88 0,#ffffff00 45%),var(--tc);color:#fff;text-shadow:0 1px 2px #000a;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:6% 4%;font-weight:900;font-size:clamp(9px,1.7vh,14px);box-shadow:0 4px 10px #0009;text-align:center;overflow:hidden}
+.pcard .rt{position:absolute;top:4%;left:7%;font-size:1.7em;line-height:1}
+.pcard .ps{position:absolute;top:5%;right:7%;font-size:.8em;background:#0006;border-radius:6px;padding:0 4px}
+.pcard .fc{margin-top:28%;font-size:2.4em;line-height:1}
+.pcard .fc .crest{width:3.2em;height:3.2em;min-width:0;min-height:0;font-size:.5em}
+.pcard .nm{font-size:1em;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pcard .tn{font-size:.72em;opacity:.9}
+.pcard .cnt{position:absolute;bottom:3%;right:6%;font-size:.8em;background:#000a;border-radius:6px;padding:0 4px}
+.pcard.lt{color:#1f2937;text-shadow:none}
+.pcard.legend{background:linear-gradient(120deg,#ff0040,#ff9a00,#ffe600,#2bd94a,#00b3ff,#7a3cff,#ff0040);background-size:300% 300%;animation:rainbow 2.5s linear infinite;border-color:#fff}
+@keyframes rainbow{to{background-position:300% 0}}
+.pcard.back{background:repeating-linear-gradient(45deg,#e11d2e 0 10px,#b3121f 10px 20px);justify-content:center}
+.pcard.back>*{visibility:hidden}
+.pcard.back::after{content:'VIP';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:2.2em;text-shadow:0 3px 0 #0008}
+.pcard.reveal{animation:flipIn .5s cubic-bezier(.2,1.4,.4,1)}
+@keyframes flipIn{from{transform:rotateY(90deg) scale(.8)}to{transform:none}}
+.pcard.legend.reveal{animation:flipIn .5s cubic-bezier(.2,1.4,.4,1),rainbow 2.5s linear infinite,glow 1s ease-in-out infinite alternate}
+@keyframes glow{to{box-shadow:0 0 30px 10px #fff8}}
+.sqSlots{display:flex;gap:1.4vw;justify-content:center}
+.slot{width:12vh;height:17vh;min-width:78px;min-height:110px;border:3px dashed #fff8;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:clamp(11px,2vh,16px);background:#0006;gap:4px;position:relative}
+.slot.sel,.slot .pcard.sel{outline:4px solid var(--gold);outline-offset:3px}
+.slot .pcard{position:absolute;inset:-3px}
+.slot em{font-style:normal;font-size:.75em;opacity:.8}
+.sqCards{flex:1;width:100%;overflow-y:auto;touch-action:pan-y;display:flex;flex-wrap:wrap;gap:1.2vh;justify-content:center;align-content:flex-start;padding:6px;min-height:0}
+.sqCards .pcard.used{opacity:.35}
 </style>
 </head>
 <body>
@@ -265,6 +319,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div id="banner"></div>
 
 <div id="menu" class="screen on">
+  <div class="corner">
+    <div class="wallet"><span><i class="coin"></i> <b class="wCoins">0</b></span><span>💎 <b class="wGems">0</b></span></div>
+    <button id="shopBtn" class="cbtn shopB">🎁 VIP Pack</button>
+    <button id="squadBtn" class="cbtn squadB">🃏 Kadrom</button>
+  </div>
   <div class="menuWrap">
     <div class="left">
       <h1 class="title"><span>VIP</span> FOOTBALL</h1>
@@ -308,6 +367,35 @@ button{font:inherit;color:inherit;cursor:pointer}
   <div id="cupInfo"></div>
   <div id="bracket" class="bracket"></div>
   <div class="row"><button id="cupPlay" class="mode main"></button><button id="cupNew" class="mode">🔄 Yeni Turnuva</button><button id="cupMenu" class="mode">🏠 Menü</button></div>
+</div></div>
+
+<!-- VIP Pack mağazası -->
+<div id="shop" class="screen"><div class="shopWrap">
+  <h2>🎁 VIP PACK</h2>
+  <div class="wallet big"><span><i class="coin"></i> <b class="wCoins">0</b></span><span>💎 <b class="wGems">0</b></span></div>
+  <div class="packs">
+    <div class="pack vipP"><div class="pk">🎁</div><b>VIP Pack</b><small>3 oyuncu kartı<br>+ jeton ve elmas ödülü<br>🌈 Efsane şansı: 100'de 1</small><button data-p="vip">Aç · 300 <i class="coin"></i></button></div>
+    <div class="pack gemP"><div class="pk">💎</div><b>Elmas Pack</b><small>3 kart, en az Demir<br>Altın ve üstü daha sık<br>🌈 Efsane şansı: 33'te 1</small><button data-p="gem">Aç · 100 💎</button></div>
+  </div>
+  <div class="shopHint">Maç kazanınca <i class="coin"></i> jeton, kupa ve rütbe alınca 💎 elmas kazanırsın.</div>
+  <div class="row"><button id="shopSquad" class="mode">🃏 Kadrom</button><button id="shopBack" class="mode">🏠 Menü</button></div>
+</div></div>
+
+<!-- Paket açılışı -->
+<div id="packScr" class="screen"><div class="shopWrap">
+  <h2 id="packTitle">🎁 VIP PACK</h2>
+  <div id="packCards" class="packCards"></div>
+  <div id="packBonus"></div>
+  <div class="row"><button id="packAgain" class="mode main">🎁 Bir Daha Aç</button><button id="packSquad" class="mode">🃏 Kadroma Git</button><button id="packBack" class="mode">⬅ Mağaza</button></div>
+</div></div>
+
+<!-- Kadrom -->
+<div id="squad" class="screen"><div class="squadWrap">
+  <h2>🃏 KADROM <small id="sqName">Alp FC</small></h2>
+  <div id="sqSlots" class="sqSlots"></div>
+  <div id="sqInfo" class="shopHint"></div>
+  <div id="sqCards" class="sqCards"></div>
+  <div class="row"><button id="sqPlay" class="mode main">⚽ Kadromla Oyna</button><button id="sqShop" class="mode">🎁 VIP Pack</button><button id="sqBack" class="mode">🏠 Menü</button></div>
 </div></div>
 
 <div id="pause" class="screen"><div class="card"><h2>Mola ⏸</h2><div class="row"><button id="resumeBtn" class="mode main">▶ Devam</button><button id="quitBtn" class="mode">🏠 Menü</button></div></div></div>
@@ -429,7 +517,7 @@ const sideX=(t,fx)=>t===0?F.l+fx*FW:F.r-fx*FW;
 function segDist(px,py,ax,ay,bx,by){const dx=bx-ax,dy=by-ay,l=dx*dx+dy*dy||1;let t=((px-ax)*dx+(py-ay)*dy)/l;t=clamp(t,0,1);return Math.hypot(px-ax-t*dx,py-ay-t*dy);}
 
 // ---------- Kayıt (rütbe, kupa) ----------
-let save={wins:0,draws:0,losses:0,cups:0,cupWins:0,rankCups:0,rank:0,goals:0,diff:'kolay'};
+let save={wins:0,draws:0,losses:0,cups:0,cupWins:0,rankCups:0,rank:0,goals:0,diff:'kolay',coins:500,gems:0,cards:{},squad:[null,null,null,null,null]};
 try{const s=JSON.parse(localStorage.getItem('vipfootball'));if(s)save=Object.assign(save,s);}catch(e){}
 function store(){try{localStorage.setItem('vipfootball',JSON.stringify(save));}catch(e){}}
 
@@ -456,7 +544,7 @@ let MODE='normal',LEN=MATCH,extra=false,readyT=1;   // MODE: 'normal' | 'wc' (D�
 const ball={x:CX,y:CY,z:0,vx:0,vy:0,vz:0,owner:null,lastTouch:null,passTarget:null,rollId:0};
 function makePlayers(){
   players=[];
-  for(let t=0;t<2;t++)TEAMS[t].roster.forEach((r,i)=>players.push({team:t,idx:i,gk:i===0,name:r[0],num:r[1],x:0,y:0,vx:0,vy:0,wx:0,wy:0,fx:t===0?1:-1,fy:0,slide:0,sdx:0,sdy:0,skill:0,stun:0,kickCd:0,slideCd:0,skillCd:0,stam:1,spr:false,hold:0,aiT:0,roll:-1,kickAnim:0,ph:0,yaw:t===0?Math.PI/2:-Math.PI/2}));
+  for(let t=0;t<2;t++)TEAMS[t].roster.forEach((r,i)=>players.push({team:t,idx:i,gk:i===0,name:r[0],num:r[1],boost:1+(r[2]||0)*.04,x:0,y:0,vx:0,vy:0,wx:0,wy:0,fx:t===0?1:-1,fy:0,slide:0,sdx:0,sdy:0,skill:0,stun:0,kickCd:0,slideCd:0,skillCd:0,stam:1,spr:false,hold:0,aiT:0,roll:-1,kickAnim:0,ph:0,yaw:t===0?Math.PI/2:-Math.PI/2}));
   players.forEach((p,i)=>{p.h=HUMANS[i];});
 }
 function kickoff(team){
@@ -482,7 +570,7 @@ function doShoot(p,hy,power){
   const off=hy==null?(Math.random()<.5?-1:1)*(.12+Math.random()*.3):clamp(hy,-1,1)*.36;
   const ty=CY+off*GH,d=Math.hypot(gx-p.x,ty-p.y);
   const a=Math.atan2(ty-p.y,gx-p.x)+(Math.random()-.5)*Math.min(.3,d/2200);
-  const sp=(p.team===0?640:600)+Math.random()*70;
+  const sp=((p.team===0?640:600)+Math.random()*70)*(p.boost||1);
   // basılı tutma gücü: 0 = yerden sert şut, 1 = havadan (aşırtma) şut
   const vz=power==null?40+Math.random()*120:20+power*250;
   release(p,Math.cos(a)*sp,Math.sin(a)*sp,vz);p.kickType='shoot';sfx.kick(1);
@@ -536,7 +624,7 @@ function ai(p,dt){
   const o=ball.owner;
   if(o===p){dribbleAI(p,dt);return;}
   const cpu=p.team===1||DEMO;
-  const spd=p.team===0?HUMAN_SPD*.85:D().cpuSpd;
+  const spd=(p.team===0?HUMAN_SPD*.85:D().cpuSpd)*(p.boost||1);
   const chase=(!o&&ball.passTarget===p)||(p===chaser[p.team]&&(!o||o.team!==p.team));
   if(chase){
     const lead=o?.12:.22;
@@ -562,7 +650,7 @@ function dribbleAI(p,dt){
   let dx=gx-p.x,dy=CY+(p.y-CY)*.35-p.y,d=Math.hypot(dx,dy)||1;dx/=d;dy/=d;
   let q=null,qd=1e9;for(const o of players)if(o.team!==p.team){const dd=dist(o,p);if(dd<qd){qd=dd;q=o;}}
   if(q&&qd<95){const ax=p.x-q.x,ay=p.y-q.y,n=Math.hypot(ax,ay)||1,w=(95-qd)/95*1.3;dx+=ax/n*w;dy+=ay/n*w;if(dx*dir<.2)dx=.2*dir;const n2=Math.hypot(dx,dy)||1;dx/=n2;dy/=n2;}
-  const spd=p.team===0?HUMAN_SPD*.85*1.08:D().cpuSpd;
+  const spd=(p.team===0?HUMAN_SPD*.85*1.08:D().cpuSpd)*(p.boost||1);
   p.wx=dx*spd;p.wy=dy*spd;
   p.aiT-=dt;if(p.aiT>0)return;
   const dg=Math.hypot(gx-p.x,CY-p.y);
@@ -579,7 +667,7 @@ function human(p,dt){
   if(p.slide>0||p.stun>0)return;
   const jx=input.jx,jy=input.jy,m=Math.hypot(jx,jy),has=ball.owner===p;
   const spr=input.hold.sprint&&m>.15&&p.stam>.03;
-  const spd=HUMAN_SPD*(spr?1.45:1)*(p.skill>0?1.3:1)*(has?.93:1);
+  const spd=HUMAN_SPD*(p.boost||1)*(spr?1.45:1)*(p.skill>0?1.3:1)*(has?.93:1);
   if(spr){p.stam=Math.max(0,p.stam-dt*.32);p.spr=true;}
   p.wx=jx*spd;p.wy=jy*spd;
   if(m>.2){p.fx=jx/m;p.fy=jy/m;}
@@ -650,7 +738,7 @@ function contact(dt){
         continue;
       }
       if(o.gk||(o.protect||0)>0)continue;
-      if(dist(q,o)<PR*2+5){const rate=q.team===0?D().humanSteal:D().steal;if(Math.random()<rate*dt){o.stun=.45;take(q);sfx.tackle();return;}}
+      if(dist(q,o)<PR*2+5){const rate=(q.team===0?D().humanSteal:D().steal)/(o.boost||1);if(Math.random()<rate*dt){o.stun=.45;take(q);sfx.tackle();return;}}
     }
     return;
   }
@@ -662,7 +750,7 @@ function contact(dt){
   if(s>430&&lt&&lt.team!==best.team){
     if(best.roll!==ball.rollId){
       best.roll=ball.rollId;
-      const gs=best.team===1?D().gkSave:[.86,.66];
+      const gs=(best.team===1?D().gkSave:[.86,.66]).map(v=>Math.min(.97,v*(best.boost||1)));
       let ch=best.gk?(s>640?gs[1]:gs[0]):.35;
       if(ball.z>12)ch*=.6;   // yarım yükseklikteki top daha zor tutulur
       if(best.gk)gkReact(best);
@@ -1056,6 +1144,7 @@ function renderMenu(){
   $('totals').textContent=`Galibiyet ${save.wins} · Beraberlik ${save.draws} · Mağlubiyet ${save.losses} · Kupa ${save.cups} · Gol ${save.goals}${save.wcs?` · 🌍 Dünya Kupası ${save.wcs}`:''}`;
   const wb=document.querySelector('[data-m="wc"] small');if(wb)wb.textContent=cup&&!cup.champ?`Devam et: ${ROUND_N[cup.r]}`:'16 ülke · eleme';
   $('ladder').innerHTML=RANKS.map((r,i)=>`<div class="${i===save.rank?'cur':i<save.rank?'done':''}">${badgeSVG(i)}${r.n}</div>`).join('');
+  updWallet();
 }
 // ---------- Takım seçimi ----------
 const colDist=(a,b)=>{const x=new THREE.Color(a),y=new THREE.Color(b);return Math.hypot(x.r-y.r,x.g-y.g,x.b-y.b)*255;};
@@ -1073,9 +1162,9 @@ function buildTeams(homeId,awayId){
 }
 // Kulüp logoları (Wikipedia'dan, assets/logos/<id>.png). Logosu olmayan takıma renkli arma çizilir.
 // vip ve stars: hayal takımları için Claude'un çizdiği armalar (SVG)
-const LOGO_FILE={vip:'vip.svg',stars:'stars.svg'};
+const LOGO_FILE={vip:'vip.svg',stars:'stars.svg',my:'vip.svg'};
 const logoSrc=id=>'assets/logos/'+(LOGO_FILE[id]||id+'.png');
-const LOGOS=new Set(['vip','stars','gs','fb','bjk','ts','goz','aly','amed','urfa','ksk','rma','bar','atm','psg','lil','scp']);
+const LOGOS=new Set(['my','vip','stars','gs','fb','bjk','ts','goz','aly','amed','urfa','ksk','rma','bar','atm','psg','lil','scp']);
 function crestHTML(c,cls){
   if(c.flag)return `<span class="crest flagc ${cls||''}">${flagSVG(c.flag)}</span>`;
   if(LOGOS.has(c.id))return `<span class="crest logo ${cls||''}"><img src="${logoSrc(c.id)}" alt="${c.name}" onerror="this.parentNode.textContent='${c.short}'"></span>`;
@@ -1087,13 +1176,13 @@ try{lastPair=JSON.parse(localStorage.getItem('vipfootball_pair'));}catch(e){}
 // seçim ekranı: normal maçta kulüp + rakip, Dünya Kupası'nda tek adımda ülke
 let pickCfg=null;
 const PICK_NORMAL={list:CLUBS,titles:['Takımını seç','Rakibini seç'],steps:2,done:(a,b)=>{lastPair=[a,b];try{localStorage.setItem('vipfootball_pair',JSON.stringify(lastPair));}catch(e){}MODE='normal';startMatch(a,b);}};
-function openPick(cfg){pickCfg=cfg||PICK_NORMAL;pickStep=0;pickHome=null;renderPick();show('menu',false);show('result',false);show('pick',true);}
+function openPick(cfg){pickCfg=cfg||PICK_NORMAL;pickStep=0;pickHome=null;renderPick();hideAllScreens();show('pick',true);}
 function renderPick(){
   $('pickTitle').textContent=pickCfg.titles[pickStep];
   const hc=pickHome&&TEAMDB.find(c=>c.id===pickHome);
   $('pickInfo').textContent=hc?`Senin takımın: ${hc.name}`:'';
   let html='',grp='';
-  for(const c of pickCfg.list){
+  for(const c of (typeof pickCfg.list==='function'?pickCfg.list():pickCfg.list)){
     if(c.group!==grp){grp=c.group;html+=`<div class="clubHead">${grp}</div>`;}
     html+=`<button class="club" data-id="${c.id}" ${pickStep&&c.id===pickHome?'disabled':''}>${crestHTML(c)}${c.name}<small>${c.league}</small></button>`;
   }
@@ -1113,7 +1202,7 @@ function startMatch(homeId,awayId){
   if(!homeId&&lastPair){homeId=lastPair[0];awayId=lastPair[1];}
   if(!homeId){homeId=CLUBS[0].id;awayId=CLUBS[1].id;}
   buildTeams(homeId,awayId);dressTeams();
-  show('pick',false);show('cupScr',false);
+  hideAllScreens();
   makePlayers();score=[0,0];clock=0;LEN=MATCH;extra=false;readyT=1;
   kickoff(Math.random()<.5?0:1);
   cam.x=0;cam.z=0;
@@ -1124,7 +1213,7 @@ function finishMatch(){
   gameUI(false);
   let r=score[0]>score[1]?'W':score[0]<score[1]?'L':'D';
   const msg=[];
-  let penTxt='';
+  let penTxt='';const cups0=save.cups,rank0=save.rank;
   if(MODE==='wc'){
     // uzatmada da berabere: penaltı atışları
     if(r==='D'){const pr={kolay:[.8,.6],normal:[.72,.72],zor:[.65,.8]}[save.diff]||[.8,.6];const p=penShootout(pr[0],pr[1]);penTxt=p.txt;r=p.a>p.b?'W':'L';}
@@ -1150,6 +1239,14 @@ function finishMatch(){
     sfx.win();
   }else if(r==='D'){save.draws++;msg.push('Az kalsın! Bir dahakine kazanırsın.');}
   else{save.losses++;msg.push('Üzülme, şampiyonlar da kaybeder. Tekrar dene!');}
+  // ödüller: jeton ve elmas 💎 (VIP Pack açmak için)
+  let coins=(r==='W'?100:r==='D'?40:20)+score[0]*10,gems=0;
+  if(MODE==='wc'&&r==='W')coins+=50;
+  if(MODE==='wc'&&cup.champ===cup.my&&r==='W'){coins+=300;gems+=50;}
+  if(save.cups>cups0)gems+=30;
+  if(save.rank>rank0)gems+=100;
+  save.coins=(save.coins||0)+coins;save.gems=(save.gems||0)+gems;
+  msg.push(`<div>💰 Kazandın: <b>+${coins} <i class="coin"></i></b>${gems?` <b>+${gems} 💎</b>`:''}</div>`);
   store();
   $('rTitle').textContent=MODE==='wc'&&cup.champ===cup.my?'ŞAMPİYON! 🏆':r==='W'?'KAZANDIN! 🎉':r==='D'?'BERABERE 🤝':'KAYBETTİN 😢';
   $('rScore').innerHTML=`<span class="rTeam">${curClubs[0]?crestHTML(curClubs[0],'rc'):''}${TEAMS[0].name}</span><span class="rNum">${score[0]} - ${score[1]}${penTxt?`<small style="display:block;font-size:.45em">Penaltılar ${lastPens.a}-${lastPens.b}</small>`:''}</span><span class="rTeam">${curClubs[1]?crestHTML(curClubs[1],'rc'):''}${TEAMS[1].name}</span>`;
@@ -1157,7 +1254,7 @@ function finishMatch(){
   $('againBtn').innerHTML=MODE==='wc'?'🌍 Turnuvaya Dön':'🔁 Tekrar Oyna';
   show('result',true);
 }
-function toMenu(){gameUI(false);show('pause',false);show('result',false);show('cupScr',false);renderMenu();show('menu',true);setState('menu');hideBanner();}
+function toMenu(){gameUI(false);show('pause',false);hideAllScreens();renderMenu();show('menu',true);setState('menu');hideBanner();}
 
 // ---------- DÜNYA KUPASI (16 takım, eleme usulü) ----------
 const ROUND_N=['Son 16','Çeyrek Final','Yarı Final','Final'];
@@ -1244,11 +1341,136 @@ document.querySelector('[data-m="wc"]').onclick=openWorldCup;
 function pause(){if(state==='play'||state==='ready'||state==='goal'){pauseFrom=state;setState('pause');show('pause',true);}}
 function resume(){show('pause',false);state=pauseFrom||'play';}
 
+// =====================================================================
+// ---------- VIP PACK ve KADROM ----------
+// =====================================================================
+// Kart seviyeleri: rütbelerle aynı renkler + en üstte 🌈 Efsane
+const TIERS=[...RANKS.map(r=>({n:r.n,c:r.c})),{n:'Efsane',c:'rainbow'}];
+const RATING=[55,62,68,74,80,86,92,99];
+const LEGENDS=[['Pelé',10,'n_br'],['Maradona',10,'n_ar'],['Zidane',10,'n_fr'],['Ronaldinho',10,'n_br'],['Hagi',10,'gs'],['Rüştü',1,'n_tr',true]];
+// tüm takımlardaki oyunculardan kart havuzu (ilk görüldüğü takım = kartın arması)
+const POOL={};
+for(const t of TEAMDB){if(t.id==='vip'||t.id==='stars')continue;t.roster.forEach((r,i)=>{if(!POOL[r[0]])POOL[r[0]]={name:r[0],num:r[1],gk:i===0,team:t.id};});}
+for(const t of [CLUBS.find(c=>c.id==='vip'),CLUBS.find(c=>c.id==='stars')])t.roster.forEach((r,i)=>{if(!POOL[r[0]])POOL[r[0]]={name:r[0],num:r[1],gk:i===0,team:t.id};});
+const LEG={};LEGENDS.forEach(l=>LEG[l[0]]={name:l[0],num:l[1],gk:!!l[3],team:l[2],legend:true});
+const NORMAL_NAMES=Object.keys(POOL),LEG_NAMES=Object.keys(LEG);
+const pInfo=n=>POOL[n]||LEG[n];
+const cardKey=(n,t)=>n+'|'+t;
+const parseKey=k=>{const i=k.lastIndexOf('|');return {name:k.slice(0,i),tier:+k.slice(i+1)};};
+const PACKS={
+  vip:{title:'🎁 VIP PACK',cost:300,cur:'coins',w:[30,24,18,13,8,4.5,1.5,1]},
+  gem:{title:'💎 ELMAS PACK',cost:100,cur:'gems',w:[0,0,18,30,28,14,7,3]}
+};
+function pickW(w){let s=w.reduce((a,b)=>a+b,0),r=Math.random()*s;for(let i=0;i<w.length;i++){r-=w[i];if(r<0)return i;}return 0;}
+function drawCard(pk){
+  const tier=pickW(PACKS[pk].w);
+  const name=tier===7?LEG_NAMES[Math.random()*LEG_NAMES.length|0]:NORMAL_NAMES[Math.random()*NORMAL_NAMES.length|0];
+  return {name,tier};
+}
+// VIP Pack'in ek ödülü: en fazla 1000 jeton, en fazla 500 elmas (büyükleri çok nadir)
+function packBonus(){
+  const r=Math.random(),q=Math.random();
+  const coins=r<.005?1000:r<.05?300+(Math.random()*400|0):r<.3?100+(Math.random()*200|0):20+(Math.random()*80|0);
+  const gems=q<.005?500:q<.05?50+(Math.random()*100|0):q<.4?5+(Math.random()*25|0):0;
+  return {coins:Math.round(coins/10)*10,gems};
+}
+function cardHTML(name,tier,extra){
+  const p=pInfo(name),t=TIERS[tier],team=teamOf(p.team);
+  const light=tier===3||tier===4;   // gümüş/altın kartta koyu yazı
+  const fc=team?crestHTML(team):'⚽';
+  return `<div class="pcard ${tier===7?'legend':''} ${light?'lt':''} ${extra||''}" style="--tc:${t.c}" data-k="${cardKey(name,tier)}">
+    <span class="rt">${RATING[tier]}</span><span class="ps">${p.gk?'KL':'OY'}</span>
+    <div class="fc">${fc}</div><div class="nm">${name}</div><div class="tn">#${p.num} · ${tier===7?'🌈 ':''}${t.n}</div></div>`;
+}
+function updWallet(){document.querySelectorAll('.wCoins').forEach(e=>e.textContent=save.coins||0);document.querySelectorAll('.wGems').forEach(e=>e.textContent=save.gems||0);
+  document.querySelectorAll('.pack button').forEach(b=>{const P=PACKS[b.dataset.p];b.disabled=(save[P.cur]||0)<P.cost;});}
+function hideAllScreens(){['menu','pick','result','cupScr','shop','packScr','squad'].forEach(id=>show(id,false));}
+function openShop(){hideAllScreens();updWallet();show('shop',true);}
+let lastPack='vip';
+function openPack(pk){
+  const P=PACKS[pk];if((save[P.cur]||0)<P.cost){openShop();return;}
+  lastPack=pk;save[P.cur]-=P.cost;
+  save.cards=save.cards||{};
+  const got=[0,1,2].map(()=>drawCard(pk));
+  let dupCoins=0;
+  got.forEach(c=>{const k=cardKey(c.name,c.tier);if(save.cards[k]){c.dup=true;dupCoins+=30;}save.cards[k]=(save.cards[k]||0)+1;});
+  const bonus=pk==='vip'?packBonus():{coins:0,gems:0};
+  bonus.coins+=dupCoins;
+  save.coins+=bonus.coins;save.gems+=bonus.gems;store();
+  hideAllScreens();show('packScr',true);
+  $('packTitle').textContent=P.title;$('packBonus').innerHTML='';
+  // en iyi kart en son açılsın
+  got.sort((a,b)=>a.tier-b.tier);let legendTxt='';
+  $('packCards').innerHTML=got.map(c=>cardHTML(c.name,c.tier,'back')).join('');
+  const els=[...$('packCards').children];
+  els.forEach((el,i)=>setTimeout(()=>{
+    el.classList.remove('back');el.classList.add('reveal');
+    const c=got[i];
+    if(c.tier===7){sfx.win();legendTxt=`<div class="big">🌈 EFSANE KART: ${c.name}!</div>`;$('packBonus').innerHTML=legendTxt;}
+    else if(c.tier>=5){sfx.goal();}else sfx.kick(1);
+    if(i===els.length-1)setTimeout(()=>{
+      const parts=[];if(bonus.coins)parts.push(`+${bonus.coins} <i class="coin"></i>`);if(bonus.gems)parts.push(`+${bonus.gems} 💎`);
+      $('packBonus').innerHTML=legendTxt+(parts.length?'Ödül: '+parts.join(' '):'')+(dupCoins?`<div style="font-size:.6em;opacity:.85">Aynı karttan olanlar ${dupCoins} <i class="coin"></i> oldu</div>`:'');
+      updWallet();
+      const P2=PACKS[lastPack];$('packAgain').disabled=(save[P2.cur]||0)<P2.cost;$('packAgain').innerHTML=`🎁 Bir Daha Aç (${P2.cost} ${P2.cur==='coins'?'<i class="coin"></i>':'💎'})`;
+    },400);
+  },700+i*900));
+  $('packAgain').disabled=true;
+}
+// ---- Kadrom: 1 kaleci + 4 oyuncu ----
+let selSlot=-1;
+function squadFull(){return (save.squad||[]).length===5&&save.squad.every(k=>k&&save.cards&&save.cards[k]);}
+function myTeam(){
+  const sq=save.squad.map(parseKey);
+  return {id:'my',group:'🃏 Kadrom',name:'Alp FC',short:'ALP',league:'Senin kadron',shirt:'#e11d2e',second:'#ffd23f',shorts:'#ffffff',socks:'#e11d2e',alt:{shirt:'#ffd23f',shorts:'#111827',socks:'#ffd23f'},
+    roster:sq.map(c=>[c.name,pInfo(c.name).num,c.tier])};
+}
+function refreshMy(){const i=TEAMDB.findIndex(t=>t.id==='my');if(i>=0)TEAMDB.splice(i,1);if(squadFull())TEAMDB.unshift(myTeam());}
+PICK_NORMAL.list=()=>squadFull()?[TEAMDB[0],...CLUBS]:CLUBS;
+function openSquad(){hideAllScreens();selSlot=-1;renderSquad();show('squad',true);}
+function renderSquad(){
+  save.squad=save.squad||[null,null,null,null,null];save.cards=save.cards||{};
+  $('sqSlots').innerHTML=save.squad.map((k,i)=>{
+    const lab=i===0?'🧤 KALECİ':'⚽ OYUNCU';
+    if(k&&save.cards[k]){const c=parseKey(k);return `<div class="slot ${selSlot===i?'sel':''}" data-s="${i}">${cardHTML(c.name,c.tier)}</div>`;}
+    return `<div class="slot ${selSlot===i?'sel':''}" data-s="${i}">➕<em>${lab}</em></div>`;
+  }).join('');
+  const keys=Object.keys(save.cards).filter(k=>save.cards[k]>0).sort((a,b)=>parseKey(b).tier-parseKey(a).tier||parseKey(a).name.localeCompare(parseKey(b).name,'tr'));
+  $('sqCards').innerHTML=keys.length?keys.map(k=>{const c=parseKey(k),n=save.cards[k];return cardHTML(c.name,c.tier,save.squad.includes(k)?'used':'').replace('</div></div>',`</div>${n>1?`<span class="cnt">×${n}</span>`:''}</div>`);}).join('')
+    :'<div class="shopHint">Henüz kartın yok. 🎁 VIP Pack açıp kart topla!</div>';
+  const full=squadFull();
+  $('sqInfo').textContent=full?'Kadron hazır! Daha iyi kartlarla değiştirebilirsin.':selSlot>=0?'Şimdi aşağıdan bir kart seç.':'Bir kartına dokun, kadroya girsin. Çıkarmak için kadrodaki karta iki kez dokun.';
+  $('sqPlay').disabled=!full;$('sqPlay').style.opacity=full?'':.5;
+  $('sqSlots').querySelectorAll('.slot').forEach(el=>el.onclick=()=>{
+    const i=+el.dataset.s;
+    if(selSlot===i&&save.squad[i]){save.squad[i]=null;selSlot=-1;store();refreshMy();}
+    else selSlot=i;
+    renderSquad();
+  });
+  $('sqCards').querySelectorAll('.pcard').forEach(el=>el.onclick=()=>{
+    const k=el.dataset.k,c=parseKey(k),gk=pInfo(c.name).gk;
+    const ok=i=>gk?i===0:i>0;
+    let s=selSlot>=0&&ok(selSlot)?selSlot:-1;
+    if(s<0)s=[0,1,2,3,4].find(i=>ok(i)&&!save.squad[i]);
+    if(s==null||s<0){$('sqInfo').textContent=gk?'Kaleci kartı sadece kaleci yerine girer. Önce kaleci yerine dokun.':'Yer kalmadı: önce değiştirmek istediğin oyuncuya dokun.';if(selSlot>=0&&!ok(selSlot))$('sqInfo').textContent=gk?'Bu bir kaleci kartı: 🧤 kaleci yerine koyabilirsin.':'Kaleci yerine sadece kaleci kartı girer.';return;}
+    // aynı oyuncu iki yerde olmasın
+    save.squad=save.squad.map(x=>x&&parseKey(x).name===c.name?null:x);
+    save.squad[s]=k;selSlot=-1;store();refreshMy();renderSquad();
+  });
+}
+refreshMy();
+$('shopBtn').onclick=openShop;$('squadBtn').onclick=openSquad;
+$('shopBack').onclick=()=>toMenu();$('shopSquad').onclick=openSquad;
+document.querySelectorAll('.pack button').forEach(b=>b.onclick=()=>openPack(b.dataset.p));
+$('packAgain').onclick=()=>openPack(lastPack);$('packSquad').onclick=openSquad;$('packBack').onclick=openShop;
+$('sqShop').onclick=openShop;$('sqBack').onclick=()=>toMenu();
+$('sqPlay').onclick=()=>{if(!squadFull())return;openPick();pickHome='my';pickStep=1;renderPick();};
+
 // Kayıt kodu: ilerlemeyi başka adrese / cihaza taşımak için
 $('saveOut').onclick=()=>{
   const data={s:save,c:cup,p:lastPair};
   const code='VIP1-'+btoa(unescape(encodeURIComponent(JSON.stringify(data))));
-  try{navigator.clipboard&&navigator.clipboard.writeText(code);}catch(e){}
+  try{navigator.clipboard&&navigator.clipboard.writeText(code).catch(()=>{});}catch(e){}
   prompt('Bu kodu kopyala ve yeni adreste "Kodu Yükle"ye yapıştır:',code);
 };
 $('saveIn').onclick=()=>{
@@ -1259,7 +1481,7 @@ $('saveIn').onclick=()=>{
     save=Object.assign(save,d.s);store();
     cup=d.c||null;storeCup();
     if(d.p){lastPair=d.p;try{localStorage.setItem('vipfootball_pair',JSON.stringify(lastPair));}catch(e){}}
-    renderMenu();alert('✅ Kayıt yüklendi! Rütbe: '+RANKS[save.rank].n+' · Kupa: '+save.cups);
+    refreshMy();renderMenu();alert('✅ Kayıt yüklendi! Rütbe: '+RANKS[save.rank].n+' · Kupa: '+save.cups);
   }catch(e){alert('❌ Bu kod çalışmadı. Tamamını kopyaladığından emin ol.');}
 };
 $('playBtn').onclick=()=>openPick();$('againBtn').onclick=()=>{if(MODE==='wc'){show('result',false);openCup();}else startMatch();};$('menuBtn').onclick=toMenu;
