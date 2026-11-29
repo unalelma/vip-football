@@ -451,7 +451,7 @@ const CLUBS=[
 ];
 // CLUBS-END
 // ---------- MİLLİ TAKIMLAR (Dünya Kupası) ----------
-// Alp'in listesindeki 13 ülke + 16'ya tamamlamak için Almanya, İngiltere, Belçika
+// Alp'in listesindeki ülkeler + 16'ya tamamlamak için Almanya, İngiltere, Belçika, Hollanda
 const NATIONS=[
   {id:'n_tr',flag:'tr',group:'🌍 Avrupa',name:'Türkiye',short:'TÜR',shirt:'#e30a17',second:'#ffffff',shorts:'#ffffff',socks:'#e30a17',alt:{shirt:'#ffffff',shorts:'#e30a17',socks:'#ffffff'},roster:[['Uğurcan',23],['Ferdi',20],['Hakan',10],['Arda',8],['Kenan',19]]},
   {id:'n_pt',flag:'pt',group:'🌍 Avrupa',name:'Portekiz',short:'POR',shirt:'#c8102e',second:'#046a38',shorts:'#046a38',socks:'#c8102e',alt:{shirt:'#ffffff',shorts:'#ffffff',socks:'#ffffff'},roster:[['Diogo Costa',1],['Ronaldo',7],['Bruno',8],['Bernardo',10],['Leão',17]]},
@@ -463,7 +463,7 @@ const NATIONS=[
   {id:'n_be',flag:'be',group:'🌍 Avrupa',name:'Belçika',short:'BEL',shirt:'#e30613',second:'#fdda24',shorts:'#e30613',socks:'#e30613',alt:{shirt:'#ffffff',shorts:'#ffffff',socks:'#ffffff'},roster:[['Courtois',1],['De Bruyne',7],['Lukaku',10],['Doku',11],['Trossard',9]]},
   {id:'n_gr',flag:'gr',group:'🌍 Avrupa',name:'Yunanistan',short:'YUN',shirt:'#0d5eaf',second:'#ffffff',shorts:'#ffffff',socks:'#0d5eaf',alt:{shirt:'#ffffff',shorts:'#0d5eaf',socks:'#ffffff'},roster:[['Vlachodimos',1],['Pavlidis',9],['Bakasetas',10],['Tzolis',7],['Mavropanos',4]]},
   {id:'n_az',flag:'az',group:'🌍 Avrupa',name:'Azerbaycan',short:'AZE',shirt:'#0092bc',second:'#e4002b',shorts:'#ffffff',socks:'#0092bc',alt:{shirt:'#e4002b',shorts:'#e4002b',socks:'#e4002b'},roster:[['Mahammadaliyev',1],['Emreli',10],['Sheydayev',9],['Bayramov',17],['Mustafazade',13]]},
-  {id:'n_il',flag:'il',group:'🌍 Asya',name:'İsrail',short:'İSR',shirt:'#0038b8',second:'#ffffff',shorts:'#ffffff',socks:'#0038b8',alt:{shirt:'#ffffff',shorts:'#0038b8',socks:'#ffffff'},roster:[['Glazer',1],['Solomon',14],['Gloukh',10],['Baribo',9],['Abu Fani',15]]},
+  {id:'n_nl',flag:'nl',group:'🌍 Avrupa',name:'Hollanda',short:'HOL',shirt:'#f36c21',second:'#ffffff',shorts:'#f36c21',socks:'#f36c21',alt:{shirt:'#1b2a4a',shorts:'#1b2a4a',socks:'#1b2a4a'},roster:[['Verbruggen',1],['Van Dijk',4],['Frenkie de Jong',21],['Gakpo',11],['Xavi Simons',7]]},
   {id:'n_kr',flag:'kr',group:'🌍 Asya',name:'Güney Kore',short:'KOR',shirt:'#e4002b',second:'#111111',shorts:'#111111',socks:'#e4002b',alt:{shirt:'#ffffff',shorts:'#ffffff',socks:'#ffffff'},roster:[['Jo Hyeon-woo',21],['Son',7],['Lee Kang-in',18],['Hwang Hee-chan',11],['Kim Min-jae',4]]},
   {id:'n_ng',flag:'ng',group:'🌍 Afrika',name:'Nijerya',short:'NİJ',shirt:'#008751',second:'#ffffff',shorts:'#008751',socks:'#008751',alt:{shirt:'#ffffff',shorts:'#ffffff',socks:'#ffffff'},roster:[['Nwabali',23],['Osimhen',9],['Lookman',18],['Iwobi',17],['Ndidi',4]]},
   {id:'n_ar',flag:'ar',group:'🌍 Güney Amerika',name:'Arjantin',short:'ARJ',shirt:'#75aadb',second:'#ffffff',shorts:'#111111',socks:'#ffffff',alt:{shirt:'#1b2a4a',shorts:'#1b2a4a',socks:'#1b2a4a'},roster:[['E. Martínez',23],['Messi',10],['Julián Álvarez',9],['Enzo',24],['Mac Allister',20]]},
@@ -489,7 +489,7 @@ function flagSVG(code){
     case 'en':b=`<rect width="30" height="20" fill="#fff"/><rect x="13" width="4" height="20" fill="#ce1124"/><rect y="8" width="30" height="4" fill="#ce1124"/>`;break;
     case 'ar':b=stripes(['#74acdf','#fff','#74acdf'])+`<circle cx="15" cy="10" r="2" fill="#f6b40e" stroke="#85340a" stroke-width=".3"/>`;break;
     case 'az':b=stripes(['#0092bc','#e4002b','#00af66'])+`<circle cx="14" cy="10" r="2.6" fill="#fff"/><circle cx="14.7" cy="10" r="2.1" fill="#e4002b"/><polygon points="${starPts(17.6,10,1.3,.55)}" fill="#fff"/>`;break;
-    case 'il':b=`<rect width="30" height="20" fill="#fff"/><rect y="2" width="30" height="3" fill="#0038b8"/><rect y="15" width="30" height="3" fill="#0038b8"/><polygon points="15,6.6 18,11.8 12,11.8" fill="none" stroke="#0038b8" stroke-width=".8"/><polygon points="15,13.4 18,8.2 12,8.2" fill="none" stroke="#0038b8" stroke-width=".8"/>`;break;
+    case 'nl':b=stripes(['#ae1c28','#fff','#21468b']);break;
     case 'gr':{let s='';for(let i=0;i<9;i++)s+=`<rect y="${i*20/9}" width="30" height="${20/9+.05}" fill="${i%2?'#fff':'#0d5eaf'}"/>`;b=s+`<rect width="11.1" height="11.1" fill="#0d5eaf"/><rect x="4.44" width="2.22" height="11.1" fill="#fff"/><rect y="4.44" width="11.1" height="2.22" fill="#fff"/>`;break;}
     case 'uy':{let s='';for(let i=0;i<9;i++)s+=`<rect y="${i*20/9}" width="30" height="${20/9+.05}" fill="${i%2?'#0038a8':'#fff'}"/>`;b=s+`<rect width="11.1" height="11.1" fill="#fff"/><circle cx="5.55" cy="5.55" r="3" fill="#fcd116" stroke="#7b3f00" stroke-width=".3"/>`;break;}
     case 'br':b=`<rect width="30" height="20" fill="#009c3b"/><polygon points="15,2 28,10 15,18 2,10" fill="#ffdf00"/><circle cx="15" cy="10" r="4.2" fill="#002776"/><path d="M11 9.2 Q15 8 19 10.6" stroke="#fff" stroke-width=".7" fill="none"/>`;break;
@@ -1261,6 +1261,8 @@ const ROUND_N=['Son 16','Çeyrek Final','Yarı Final','Final'];
 const ROUND_DE=["Son 16'da","Çeyrek Final'de","Yarı Final'de","Final'de"];
 let cup=null,lastPens=null;
 try{cup=JSON.parse(localStorage.getItem('vipfootball_wc'));}catch(e){}
+// çıkarılan takım (n_il) eski bir turnuvada kaldıysa yerine Hollanda gelir
+if(cup){try{cup=JSON.parse(JSON.stringify(cup).split('"n_il"').join('"n_nl"'));}catch(e){cup=null;}}
 function storeCup(){try{localStorage.setItem('vipfootball_wc',JSON.stringify(cup));}catch(e){}}
 const teamOf=id=>TEAMDB.find(t=>t.id===id);
 const teamName=id=>{const t=teamOf(id);return t?t.name:'?';};
@@ -1458,6 +1460,9 @@ function renderSquad(){
     save.squad[s]=k;selSlot=-1;store();refreshMy();renderSquad();
   });
 }
+// artık oyunda olmayan oyuncuların kartlarını temizle
+for(const k in (save.cards||{}))if(!pInfo(parseKey(k).name))delete save.cards[k];
+save.squad=(save.squad||[null,null,null,null,null]).map(k=>k&&save.cards[k]?k:null);
 refreshMy();
 $('shopBtn').onclick=openShop;$('squadBtn').onclick=openSquad;
 $('shopBack').onclick=()=>toMenu();$('shopSquad').onclick=openSquad;
